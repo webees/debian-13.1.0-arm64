@@ -1,6 +1,10 @@
 # debian-13.1.0
 
 ```
+NEW_HOSTNAME="xxxxxx"; echo "$NEW_HOSTNAME" > /etc/hostname && hostnamectl set-hostname "$NEW_HOSTNAME" && if grep -q '^127\.0\.1\.1' /etc/hosts; then sed -i "s/^127\.0\.1\.1.*/127.0.1.1 $NEW_HOSTNAME/" /etc/hosts; else echo "127.0.1.1 $NEW_HOSTNAME" >> /etc/hosts; fi && hostnamectl status
+```
+
+```
 apt install btop -y 
 ```
 
